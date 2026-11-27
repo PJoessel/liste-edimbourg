@@ -38,7 +38,7 @@ def card(p):
     rating = (f'<div class="m-line"><b>Note</b><span><span class="stars">★ {p["r"]:.1f}</span>{" · " + fmt(p["v"]) + " avis" if p.get("v") else ""}</span></div>'
               if p.get("r") else "")
     cat = f'<div class="m-line"><b>Catégorie</b><span>{e(p["t"])}</span></div>' if p["t"] != p["c"] else ""
-    return f'''<details class="card{' closed' if closed else ''}" data-c="{e(p["c"])}" style="--c:{COLORS.get(p["c"], "var(--hotel)")}">
+    return f'''<details class="card{' closed' if closed else ''}" data-c="{e(p["c"])}" style="--c:{COLORS[p["c"]]}">
 <summary><span class="tag"><i></i>{e(p["c"])}</span><h3>{e(p["n"])}</h3>{note}<div class="meta">{meta}<span class="plus">{ICON_PLUS}</span></div></summary>
 <div class="more">{rating}<div class="m-line"><b>Adresse</b><span>{e(p["a"])}</span></div>{cat}<a class="btn" href="{e(p["m"])}">Ouvrir dans Google Maps {ICON_OUT}</a></div>
 </details>'''
@@ -96,8 +96,8 @@ h1{{font-family:var(--serif);font-weight:700;font-size:clamp(30px,7vw,44px);lett
 header p{{color:var(--muted);margin-top:var(--s1)}}
 .index{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:var(--s6)}}
 .index a{{display:flex;align-items:center;min-height:44px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;line-height:1.3;text-wrap:balance}}
-.index a:active{{color:var(--accent)}}
-.bar{{position:-webkit-sticky;position:sticky;top:0;z-index:5;margin-top:var(--s6);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:var(--s2) 0;padding-top:calc(var(--s2) + env(safe-area-inset-top,0px))}}
+.index a:active{{color:var(--voir)}}
+.bar{{position:sticky;top:0;z-index:5;margin-top:var(--s6);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:var(--s2) 0;padding-top:calc(var(--s2) + env(safe-area-inset-top,0px))}}
 .bar-in{{display:flex;gap:var(--s2);position:relative}}
 .pick{{min-width:0}}
 .pick.quartier{{flex:1 1 auto;max-width:420px}}
@@ -125,7 +125,7 @@ header p{{color:var(--muted);margin-top:var(--s1)}}
 .card.closed{{opacity:.6}}
 .card.closed h3{{text-decoration:line-through;text-decoration-thickness:1px}}
 .card summary{{list-style:none;cursor:pointer;padding:var(--s4);display:flex;flex-direction:column;gap:6px;border-radius:14px}}
-.card:not([open]) summary{{box-sizing:border-box;height:100%}}
+.card:not([open]) summary{{height:100%}}
 .card summary::-webkit-details-marker{{display:none}}
 .card h3{{font-size:17px;font-weight:600;line-height:1.3}}
 .tag{{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--muted)}}
@@ -139,7 +139,7 @@ header p{{color:var(--muted);margin-top:var(--s1)}}
 .m-line{{display:flex;gap:var(--s3);font-size:15px}}
 .m-line b{{min-width:80px;color:var(--muted);font-weight:500;font-size:13px;padding-top:2px}}
 .btn{{margin-top:var(--s2);display:flex;justify-content:center;align-items:center;gap:var(--s2);background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px;border-radius:12px;min-height:44px}}
-.top{{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s4);padding:var(--s2) 0;font-size:14px;color:var(--muted);text-decoration:none;font-weight:500}}
+.top{{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s4);padding:var(--s2) 0;font-size:14px;color:var(--muted);text-decoration:none;font-weight:500}}
 footer{{color:var(--muted);font-size:13px;text-align:center;padding:var(--s10) var(--s4) calc(var(--s10) + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
@@ -155,7 +155,7 @@ footer{{color:var(--muted);font-size:13px;text-align:center;padding:var(--s10) v
 
 <div class="bar"><div class="wrap bar-in">
   <details class="pick quartier"><summary><span id="cur">Quartiers</span>{ICON_DOWN}</summary>
-    <div class="panel"><nav class="index" aria-label="Quartiers">
+    <div class="panel"><nav class="index" aria-label="Quartiers (menu)">
 {index}
     </nav></div>
   </details>
@@ -203,8 +203,8 @@ document.documentElement.classList.add("js");
     }};
   }});
   // Le bouton des quartiers n'apparaît qu'une fois la grille du haut passée
-  var html = document.documentElement, grille = document.getElementById("grille");
-  function passe(){{ html.classList.toggle("passe", grille.getBoundingClientRect().bottom < 64); }}
+  var html = document.documentElement, grille = document.getElementById("grille"), bar = document.querySelector(".bar");
+  function passe(){{ html.classList.toggle("passe", grille.getBoundingClientRect().bottom < bar.offsetHeight); }}
   addEventListener("scroll", passe, {{passive: true}});
   addEventListener("resize", passe);
   passe();
@@ -252,12 +252,17 @@ self.addEventListener("activate", e => {{
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 }});
-// Réseau d'abord (pour avoir la dernière version), sinon la copie gardée sur le téléphone.
+// La copie du téléphone s'affiche tout de suite, même avec un réseau faible.
+// En arrière-plan, on récupère la dernière version : elle s'affichera à l'ouverture suivante.
 self.addEventListener("fetch", e => {{
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => {{
-    const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r;
-  }}).catch(() => caches.match(e.request, {{ignoreSearch: true}}).then(r => r || caches.match("index.html"))));
+  const reseau = fetch(e.request).then(r => {{
+    if (r.ok) {{ const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }}
+    return r;
+  }});
+  e.waitUntil(reseau.catch(() => {{}}));
+  e.respondWith(caches.match(e.request, {{ignoreSearch: true}})
+    .then(r => r || reseau.catch(() => caches.match("index.html"))));
 }});
 """)
 print(f"index.html ({len(site) // 1024} Ko) et sw.js écrits.")

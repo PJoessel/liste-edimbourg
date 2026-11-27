@@ -14,7 +14,7 @@ C'est une petite app web (PWA) hébergée sur GitHub Pages : https://pjoessel.gi
 
 ## Installer l'app sur l'iPhone
 
-Le guide est en ligne sur GitHub Pages. Ouvre l'adresse du site dans Safari, puis Partager → « Sur l'écran d'accueil ». Il s'ouvre ensuite comme une app et marche hors connexion, une fois ouvert au moins une fois avec du réseau. Quand le site est mis à jour, la nouvelle version arrive à la prochaine ouverture avec du réseau.
+Le guide est en ligne sur GitHub Pages. Ouvre l'adresse du site dans Safari, puis Partager → « Sur l'écran d'accueil ». Il s'ouvre ensuite comme une app et marche hors connexion, une fois ouvert au moins une fois avec du réseau. L'app s'ouvre toujours tout de suite avec la copie du téléphone, même avec un réseau faible. Quand le site est mis à jour, elle télécharge la nouvelle version en arrière-plan et l'affiche à l'ouverture suivante.
 
 ## Modifier les adresses
 
@@ -50,3 +50,4 @@ python3 build.py
 - `build.py` : fabrique le guide
 - `check.py` : vérifie les données et liste les types
 - `lieux.txt` : les noms des lieux qui ne doivent jamais disparaître
+- `test_check.py` : vérifie que la génération s'arrête si un lieu disparaît ou si un type est inconnu (`python3 test_check.py`)
