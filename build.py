@@ -1,4 +1,4 @@
-"""Génère edimbourg.html à partir de data.json.
+"""Génère le site (index.html, sw.js) à partir de data.json.
 
 Usage : python3 build.py   (vérifie d'abord les données avec check.py)
 """
@@ -9,7 +9,6 @@ sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True  # pas de dossier __pycache__ dans le projet
 from check import zones, TYPES  # lance la vérification : s'arrête avec un message clair si les données sont mauvaises
 
-out = os.path.join(HERE, "edimbourg.html")
 COLORS = {t: f"var({v})" for t, v in TYPES.items()}
 ORDRE = list(TYPES)
 e = lambda x: html.escape(str(x if x is not None else ""), quote=True)
@@ -222,11 +221,8 @@ document.documentElement.classList.add("js");
 </body>
 </html>
 '''
-open(out, "w", encoding="utf-8").write(page)
-print(f"edimbourg.html écrit ({len(page) // 1024} Ko).")
 
-# Version GitHub Pages (application iPhone) : même page + manifeste + mode hors connexion.
-# edimbourg.html reste un fichier autonome ; index.html, manifest.webmanifest et sw.js servent au site.
+# Application iPhone (GitHub Pages) : la page + manifeste + mode hors connexion.
 PWA_HEAD = """<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -264,4 +260,4 @@ self.addEventListener("fetch", e => {{
   }}).catch(() => caches.match(e.request, {{ignoreSearch: true}}).then(r => r || caches.match("index.html"))));
 }});
 """)
-print("index.html et sw.js écrits (version site).")
+print(f"index.html ({len(site) // 1024} Ko) et sw.js écrits.")

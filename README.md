@@ -2,7 +2,7 @@
 
 Notre guide d'Édimbourg à consulter sur le téléphone en se baladant : 122 adresses rangées par quartier (restos, pubs, cafés, closes, librairies…), avec nos notes, la note Google et un lien vers Google Maps.
 
-Tout tient dans un seul fichier, `edimbourg.html`, qui marche hors connexion. Seul le lien vers Google Maps a besoin de réseau.
+C'est une petite app web (PWA) hébergée sur GitHub Pages : https://pjoessel.github.io/liste-edimbourg/. Elle marche hors connexion ; seul le lien vers Google Maps a besoin de réseau.
 
 ## Utiliser le guide
 
@@ -12,16 +12,9 @@ Tout tient dans un seul fichier, `edimbourg.html`, qui marche hors connexion. Se
 - Le bouton « Tous les types », à côté, filtre par type (pubs, cafés…). Il n'apparaît que si le JavaScript tourne. Sans lui, tout le reste marche.
 - Le guide passe en mode sombre si le téléphone est en mode sombre.
 
-## Sur l'iPhone, version site (recommandé)
+## Installer l'app sur l'iPhone
 
 Le guide est en ligne sur GitHub Pages. Ouvre l'adresse du site dans Safari, puis Partager → « Sur l'écran d'accueil ». Il s'ouvre ensuite comme une app et marche hors connexion, une fois ouvert au moins une fois avec du réseau. Quand le site est mis à jour, la nouvelle version arrive à la prochaine ouverture avec du réseau.
-
-## Sur l'iPhone, version fichier
-
-1. Envoie `edimbourg.html` sur l'iPhone (AirDrop) et enregistre-le dans Fichiers → Sur mon iPhone.
-2. Ouvre-le une fois pour vérifier.
-3. App Raccourcis : nouveau raccourci, action « Fichier » (choisir `edimbourg.html`), puis action « Aperçu ».
-4. Réglages du raccourci → « Sur l'écran d'accueil », avec un nom et une icône.
 
 ## Modifier les adresses
 
@@ -37,7 +30,7 @@ Les données sont dans `data.json`, un bloc par quartier :
 | `t` | Catégorie Google |
 | `m` | Lien Google Maps |
 
-Puis régénère la page :
+Puis régénère la page et publie (commit, `git pull`, `git push`) :
 
 ```bash
 python3 build.py
@@ -50,8 +43,8 @@ python3 build.py
 
 ## Fichiers
 
-- `edimbourg.html` : le guide en un seul fichier (généré, ne pas modifier à la main)
-- `index.html`, `sw.js` : la version site, avec le mode hors connexion (générés aussi)
+- `index.html` : le guide (généré, ne pas modifier à la main)
+- `sw.js` : le mode hors connexion (généré aussi)
 - `manifest.webmanifest`, `icone-*.png` : nom et icône de l'app sur l'écran d'accueil
 - `data.json` : les lieux
 - `build.py` : fabrique le guide
