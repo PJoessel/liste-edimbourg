@@ -241,8 +241,11 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 site = page.replace("<title>", PWA_HEAD + "<title>", 1).replace("</body>", PWA_JS + "</body>", 1)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(site)
 
-# Le numéro de version change dès que la page change : le téléphone récupère alors la nouvelle version.
-version = hashlib.sha1(site.encode("utf-8")).hexdigest()[:10]
+# Le numéro de version change dès que la page, le manifeste ou une icône change : le téléphone récupère alors la nouvelle version.
+h = hashlib.sha1(site.encode("utf-8"))
+for f in ("manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"):
+    h.update(open(os.path.join(HERE, f), "rb").read())
+version = h.hexdigest()[:10]
 open(os.path.join(HERE, "sw.js"), "w", encoding="utf-8").write(f"""// Généré par build.py, ne pas modifier à la main.
 const CACHE = "edimbourg-{version}";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"];

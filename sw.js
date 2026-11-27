@@ -1,5 +1,5 @@
 // Généré par build.py, ne pas modifier à la main.
-const CACHE = "edimbourg-796aa52216";
+const CACHE = "edimbourg-7e88bec413";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
