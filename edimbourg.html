@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14191c" media="(prefers-color-scheme: dark)">
+<title>Liste Édimbourg</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f2ea; --ink:#1f2a30; --muted:#5a6267; --card:#fffdf9; --line:#e6dfd2;
+  --accent:#1d4e5f; --accent-soft:#e3eef1; --stars:#8a5f00; --note:#3b464c;
+  --resto:#e8774a; --cafe:#e0a92e; --pub:#7b5ea7; --voir:#3d7fb8; --close:#3f8f6b;
+  --libr:#c2485a; --shop:#d15f9a; --hotel:#5b6770; --ferme:#9aa0a4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s10:40px;
+  --bar-h:64px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14191c; --ink:#ece7de; --muted:#a3abaf; --card:#1c2327; --line:#2c3438;
+  --accent-soft:#2a3a40; --stars:#e0b45a; --note:#c9c4bb;
+}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.45}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+:focus-visible{outline:3px solid var(--voir);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(var(--s4),env(safe-area-inset-left,0px))}
+header{padding:calc(var(--s8) + env(safe-area-inset-top,0px)) 0 var(--s4)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,7vw,44px);letter-spacing:-.01em;line-height:1.05}
+header p{color:var(--muted);margin-top:var(--s1)}
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:var(--s6)}
+.index a{display:flex;align-items:center;min-height:44px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;line-height:1.3;text-wrap:balance}
+.index a:active{color:var(--accent)}
+.bar{position:-webkit-sticky;position:sticky;top:0;z-index:5;margin-top:var(--s6);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:var(--s2) 0;padding-top:calc(var(--s2) + env(safe-area-inset-top,0px))}
+.bar-in{display:flex;gap:var(--s2);position:relative}
+.pick{min-width:0}
+.pick.quartier{flex:1 1 auto;max-width:420px}
+.pick summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);background:var(--card);border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick summary svg{flex:none;color:var(--muted);transition:transform .2s}
+.pick[open] summary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick[open] summary svg{transform:rotate(180deg);color:inherit}
+.panel{position:absolute;left:0;right:0;top:calc(100% + var(--s2));background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:var(--s3);box-shadow:0 16px 40px rgba(20,25,28,.22);max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}
+.pick.type{display:none}
+.js .pick.type{display:block}
+.js:not(.passe) .pick.quartier{display:none}
+.types{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.types button{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);background:var(--card);border:1px solid var(--line);border-radius:999px;font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer}
+.types button:disabled{opacity:.4;cursor:default}
+.types button i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.types button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.zone{padding-top:var(--s10)}
+.zone h2{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.15;display:flex;align-items:baseline;gap:var(--s2) var(--s3);flex-wrap:wrap;text-wrap:balance}
+.zone h2 small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);background:var(--accent-soft);padding:2px 10px;border-radius:999px}
+.zone .lead{color:var(--muted);margin:var(--s2) 0 var(--s4);max-width:60ch;text-wrap:pretty}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.card.closed{opacity:.6}
+.card.closed h3{text-decoration:line-through;text-decoration-thickness:1px}
+.card summary{list-style:none;cursor:pointer;padding:var(--s4);display:flex;flex-direction:column;gap:6px;border-radius:14px}
+.card:not([open]) summary{box-sizing:border-box;height:100%}
+.card summary::-webkit-details-marker{display:none}
+.card h3{font-size:17px;font-weight:600;line-height:1.3}
+.tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.note{font-size:15px;color:var(--note);font-style:italic;text-wrap:pretty}
+.meta{margin-top:auto;font-size:13px;color:var(--muted);display:flex;gap:var(--s3);align-items:center;min-height:28px;font-variant-numeric:tabular-nums}
+.plus{margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--ink);display:grid;place-items:center;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.card[open] .plus{transform:rotate(45deg)}
+.stars{color:var(--stars);font-weight:600}
+.more{margin:0 var(--s4);padding:var(--s3) 0 var(--s4);display:flex;flex-direction:column;gap:var(--s2);border-top:1px solid var(--line)}
+.m-line{display:flex;gap:var(--s3);font-size:15px}
+.m-line b{min-width:80px;color:var(--muted);font-weight:500;font-size:13px;padding-top:2px}
+.btn{margin-top:var(--s2);display:flex;justify-content:center;align-items:center;gap:var(--s2);background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px;border-radius:12px;min-height:44px}
+.top{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s4);padding:var(--s2) 0;font-size:14px;color:var(--muted);text-decoration:none;font-weight:500}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:var(--s10) var(--s4) calc(var(--s10) + env(safe-area-inset-bottom,0px))}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header id="haut" class="wrap">
+  <h1>Liste Édimbourg</h1>
+  <p>Lieux cool dans une ville cool</p>
+</header>
+<nav class="wrap index" id="grille" aria-label="Quartiers">
+<a href="#z-chateau">Château, Lawnmarket et The Mound</a>
+<a href="#z-high">High Street et St Giles</a>
+<a href="#z-cock">Cockburn Street</a>
+<a href="#z-canon">Canongate et St Mary&#x27;s Street</a>
+<a href="#z-holy">Holyrood</a>
+<a href="#z-grass">Grassmarket et Candlemaker Row</a>
+<a href="#z-cow">Cowgate</a>
+<a href="#z-grey">Greyfriars, Chambers Street et Forrest Road</a>
+<a href="#z-mead">The Meadows et Lauriston</a>
+<a href="#z-south">Southside et Newington</a>
+<a href="#z-toll">Tollcross et Bruntsfield</a>
+<a href="#z-new">New Town : Princes, George et Rose Street</a>
+<a href="#z-stand">St Andrew Square et Queen Street</a>
+<a href="#z-calton">Calton Hill et Leith Street</a>
+<a href="#z-brough">Broughton et le haut de Leith Walk</a>
+<a href="#z-west">West End et Haymarket</a>
+<a href="#z-stock">Stockbridge</a>
+<a href="#z-dean">Dean Village et Water of Leith</a>
+<a href="#z-canonm">Canonmills et Inverleith</a>
+<a href="#z-leith">Leith et The Shore</a>
+<a href="#z-newh">Newhaven</a>
+<a href="#z-dudd">Duddingston</a>
+<a href="#z-porto">Portobello</a>
+<a href="#z-loin">Plus loin</a>
+</nav>
+
+<div class="bar"><div class="wrap bar-in">
+  <details class="pick quartier"><summary><span id="cur">Quartiers</span><svg width="14" height="14" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="panel"><nav class="index" aria-label="Quartiers">
+<a href="#z-chateau">Château, Lawnmarket et The Mound</a>
+<a href="#z-high">High Street et St Giles</a>
+<a href="#z-cock">Cockburn Street</a>
+<a href="#z-canon">Canongate et St Mary&#x27;s Street</a>
+<a href="#z-holy">Holyrood</a>
+<a href="#z-grass">Grassmarket et Candlemaker Row</a>
+<a href="#z-cow">Cowgate</a>
+<a href="#z-grey">Greyfriars, Chambers Street et Forrest Road</a>
+<a href="#z-mead">The Meadows et Lauriston</a>
+<a href="#z-south">Southside et Newington</a>
+<a href="#z-toll">Tollcross et Bruntsfield</a>
+<a href="#z-new">New Town : Princes, George et Rose Street</a>
+<a href="#z-stand">St Andrew Square et Queen Street</a>
+<a href="#z-calton">Calton Hill et Leith Street</a>
+<a href="#z-brough">Broughton et le haut de Leith Walk</a>
+<a href="#z-west">West End et Haymarket</a>
+<a href="#z-stock">Stockbridge</a>
+<a href="#z-dean">Dean Village et Water of Leith</a>
+<a href="#z-canonm">Canonmills et Inverleith</a>
+<a href="#z-leith">Leith et The Shore</a>
+<a href="#z-newh">Newhaven</a>
+<a href="#z-dudd">Duddingston</a>
+<a href="#z-porto">Portobello</a>
+<a href="#z-loin">Plus loin</a>
+    </nav></div>
+  </details>
+  <details class="pick type"><summary><span id="tcur">Tous les types</span><svg width="14" height="14" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="panel"><div class="types">
+<button type="button" data-t="" class="on">Tous les types</button>
+<button type="button" data-t="À voir" style="--c:var(--voir)"><i></i>À voir</button>
+<button type="button" data-t="Restaurant" style="--c:var(--resto)"><i></i>Restaurant</button>
+<button type="button" data-t="Café / boulangerie" style="--c:var(--cafe)"><i></i>Café / boulangerie</button>
+<button type="button" data-t="Pub / bar" style="--c:var(--pub)"><i></i>Pub / bar</button>
+<button type="button" data-t="Close / ruelle" style="--c:var(--close)"><i></i>Close / ruelle</button>
+<button type="button" data-t="Librairie" style="--c:var(--libr)"><i></i>Librairie</button>
+<button type="button" data-t="Shopping" style="--c:var(--shop)"><i></i>Shopping</button>
+<button type="button" data-t="Hôtel" style="--c:var(--hotel)"><i></i>Hôtel</button>
+<button type="button" data-t="Fermé" style="--c:var(--ferme)"><i></i>Fermé</button>
+    </div></div>
+  </details>
+</div></div>
+
+<main class="wrap" id="list">
+<section class="zone" id="z-chateau">
+<h2>Château, Lawnmarket et The Mound <small>13 lieux</small></h2>
+<p class="lead">Le haut du Royal Mile, juste sous le château. Tout se fait à pied en 5 min.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Edinburgh Castle</h3><p class="note">« À penser à réserver en avance »</p><div class="meta"><span>Château</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Castlehill, EH1 2NG</span></div><div class="m-line"><b>Catégorie</b><span>Château</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh%20Castle%2C%20Castlehill%2C%20EH1%202NG%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>The Hub</h3><div class="meta"><span>Salle d&#x27;événements</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>348 Castlehill, EH1 2NE</span></div><div class="m-line"><b>Catégorie</b><span>Salle d&#x27;événements</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Hub%2C%20348%20Castlehill%2C%20EH1%202NE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>New College, The University of Edinburgh</h3><p class="note">« Entrée de l&#x27;université où on peut faire une jolie photo »</p><div class="meta"><span>Université</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Mound Pl, EH1 2LX</span></div><div class="m-line"><b>Catégorie</b><span>Université</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=New%20College%2C%20The%20University%20of%20Edinburgh%2C%20Mound%20Pl%2C%20EH1%202LX%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Gladstone&#x27;s Land (National Trust for Scotland)</h3><p class="note">« Une des plus vieilles maisons de la ville »</p><div class="meta"><span>Maison historique, musée, café</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>477B Lawnmarket, EH1 2NT</span></div><div class="m-line"><b>Catégorie</b><span>Maison historique, musée, café</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gladstone%27s%20Land%20%28National%20Trust%20for%20Scotland%29%2C%20477B%20Lawnmarket%2C%20EH1%202NT%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>National Galleries of Scotland: National</h3><div class="meta"><span>Musée d&#x27;art</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>The Mound, EH2 2EL</span></div><div class="m-line"><b>Catégorie</b><span>Musée d&#x27;art</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Galleries%20of%20Scotland%3A%20National%2C%20The%20Mound%2C%20EH2%202EL%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>The Witchery</h3><p class="note">« Gastro avec une déco &quot;rococo-barrockandroll&quot; »</p><div class="meta"><span class="stars">★ 4.3</span><span>4 254 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.3</span> · 4 254 avis</span></div><div class="m-line"><b>Adresse</b><span>352 Castlehill, EH1 2NF</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant gastronomique, hôtel</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Witchery%2C%20352%20Castlehill%2C%20EH1%202NF%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Maxies Bistro</h3><p class="note">« Restaurant avec une terrasse sur le haut de Victoria Street »</p><div class="meta"><span class="stars">★ 4.0</span><span>1 033 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.0</span> · 1 033 avis</span></div><div class="m-line"><b>Adresse</b><span>5B Johnston Terrace, EH1 2PW</span></div><div class="m-line"><b>Catégorie</b><span>Bistro</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Maxies%20Bistro%2C%205B%20Johnston%20Terrace%2C%20EH1%202PW%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Jolly Judge</h3><p class="note">« Pub indé avec des produits écossais »</p><div class="meta"><span class="stars">★ 4.6</span><span>2 856 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 2 856 avis</span></div><div class="m-line"><b>Adresse</b><span>7 James&#x27; Ct, Lawnmarket, EH1 2PB</span></div><div class="m-line"><b>Catégorie</b><span>Pub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jolly%20Judge%2C%207%20James%27%20Ct%2C%20Lawnmarket%2C%20EH1%202PB%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Boswell&#x27;s Court</h3><p class="note">« Court »</p><div class="meta"><span>Cour historique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>350 Castlehill, EH1 2NF</span></div><div class="m-line"><b>Catégorie</b><span>Cour historique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Boswell%27s%20Court%2C%20350%20Castlehill%2C%20EH1%202NF%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Riddles Court</h3><p class="note">« Riddles close »</p><div class="meta"><span>Lieu d&#x27;événements historique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>322 Lawnmarket, EH1 2PG</span></div><div class="m-line"><b>Catégorie</b><span>Lieu d&#x27;événements historique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Riddles%20Court%2C%20322%20Lawnmarket%2C%20EH1%202PG%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Wardrop&#x27;s Ct</h3><p class="note">« Wardrop&#x27;s close »</p><div class="meta"><span>Cour historique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Wardrop&#x27;s Court, Lawnmarket, EH1 2NT</span></div><div class="m-line"><b>Catégorie</b><span>Cour historique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Wardrop%27s%20Ct%2C%20Wardrop%27s%20Court%2C%20Lawnmarket%2C%20EH1%202NT%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Brodie&#x27;s Cl</h3><p class="note">« Brodies close »</p><div class="meta"><span>Close (ruelle)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Lawnmarket, EH1 2NT</span></div><div class="m-line"><b>Catégorie</b><span>Close (ruelle)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Brodie%27s%20Cl%2C%20Lawnmarket%2C%20EH1%202NT%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>The Writers&#x27; Museum</h3><p class="note">« Lady stairs close »</p><div class="meta"><span>Musée</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Lady Stair&#x27;s Close, Lawnmarket, EH1 2PA</span></div><div class="m-line"><b>Catégorie</b><span>Musée</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Writers%27%20Museum%2C%20Lady%20Stair%27s%20Close%2C%20Lawnmarket%2C%20EH1%202PA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-high">
+<h2>High Street et St Giles <small>10 lieux</small></h2>
+<p class="lead">Le milieu du Royal Mile, autour de la cathédrale. C&#x27;est là que sont la plupart des closes.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>St Giles&#x27; Cathedral</h3><div class="meta"><span>Cathédrale</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>High St, EH1 1RE</span></div><div class="m-line"><b>Catégorie</b><span>Cathédrale</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Giles%27%20Cathedral%2C%20High%20St%2C%20EH1%201RE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>The Haggis Box</h3><p class="note">« Haggis vege bon »</p><div class="meta"><span class="stars">★ 4.7</span><span>1 099 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 1 099 avis</span></div><div class="m-line"><b>Adresse</b><span>Scottish Storytelling Centre, 43-45 High St, EH1 1SR</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Haggis%20Box%2C%20Scottish%20Storytelling%20Centre%2C%2043-45%20High%20St%2C%20EH1%201SR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>The Edinburgh Larder - Blackfriars Street</h3><p class="note">« Deli avec que des produits écossais »</p><div class="meta"><span class="stars">★ 4.6</span><span>4 555 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 4 555 avis</span></div><div class="m-line"><b>Adresse</b><span>15 Blackfriars St, EH1 1NB</span></div><div class="m-line"><b>Catégorie</b><span>Café, brunch</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Edinburgh%20Larder%20-%20Blackfriars%20Street%2C%2015%20Blackfriars%20St%2C%20EH1%201NB%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Advocate&#x27;s Close</h3><p class="note">« Close »</p><div class="meta"><span>Close (ruelle)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Advocate&#x27;s Close, High St, EH1</span></div><div class="m-line"><b>Catégorie</b><span>Close (ruelle)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Advocate%27s%20Close%2C%20Advocate%27s%20Close%2C%20High%20St%2C%20EH1%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Anchor Cl</h3><p class="note">« Anchor close »</p><div class="meta"><span>Close (ruelle)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Anchor Close, High St, EH1</span></div><div class="m-line"><b>Catégorie</b><span>Close (ruelle)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Anchor%20Cl%2C%20Anchor%20Close%2C%20High%20St%2C%20EH1%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Old Fishmarket Cl</h3><p class="note">« Old Fishmarket Close »</p><div class="meta"><span>Close (ruelle)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Old Fishmarket Close, High St, EH1</span></div><div class="m-line"><b>Catégorie</b><span>Close (ruelle)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Old%20Fishmarket%20Cl%2C%20Old%20Fishmarket%20Close%2C%20High%20St%2C%20EH1%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Fleshmarket Cl</h3><p class="note">« fleshmarket close »</p><div class="meta"><span>Close (ruelle)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Fleshmarket Close, High St, EH1</span></div><div class="m-line"><b>Catégorie</b><span>Close (ruelle)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fleshmarket%20Cl%2C%20Fleshmarket%20Close%2C%20High%20St%2C%20EH1%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Tron Kirk Market</h3><p class="note">« Marché avec des trucs pour souvenir »</p><div class="meta"><span>Marché (ancienne église)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>122 High St, EH1 1SG</span></div><div class="m-line"><b>Catégorie</b><span>Marché (ancienne église)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tron%20Kirk%20Market%2C%20122%20High%20St%2C%20EH1%201SG%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card closed" data-c="Fermé" style="--c:var(--ferme)">
+<summary><span class="tag"><i></i>Fermé</span><h3>Source - Visitor Centre &amp; Shop</h3><div class="meta"><span>Office de tourisme, boutique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>W Parliament Sq (devant St Giles), EH1 1RN</span></div><div class="m-line"><b>Catégorie</b><span>Office de tourisme, boutique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Source%20-%20Visitor%20Centre%20%26%20Shop%2C%20W%20Parliament%20Sq%20%28devant%20St%20Giles%29%2C%20EH1%201RN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card closed" data-c="Fermé" style="--c:var(--ferme)">
+<summary><span class="tag"><i></i>Fermé</span><h3>Hot Toddy</h3><p class="note">« Restaurant avec dégustation de whisky »</p><div class="meta"><span class="stars">★ 4.7</span><span>633 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 633 avis</span></div><div class="m-line"><b>Adresse</b><span>15-19 Jeffrey St, EH1 1DR</span></div><div class="m-line"><b>Catégorie</b><span>Bar à cocktails, restaurant</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hot%20Toddy%2C%2015-19%20Jeffrey%20St%2C%20EH1%201DR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-cock">
+<h2>Cockburn Street <small>4 lieux</small></h2>
+<p class="lead">La rue en courbe qui descend du Royal Mile vers la gare de Waverley.</p>
+<div class="cards">
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>The Wall Coffee &amp; Design House</h3><p class="note">« Café sympa »</p><div class="meta"><span class="stars">★ 4.3</span><span>789 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.3</span> · 789 avis</span></div><div class="m-line"><b>Adresse</b><span>45 Cockburn St, EH1 1BS</span></div><div class="m-line"><b>Catégorie</b><span>Coffee shop</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Wall%20Coffee%20%26%20Design%20House%2C%2045%20Cockburn%20St%2C%20EH1%201BS%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Arcade Bar Haggis &amp; Whisky House</h3><p class="note">« Haggis vege et whisky »</p><div class="meta"><span class="stars">★ 4.5</span><span>2 641 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 2 641 avis</span></div><div class="m-line"><b>Adresse</b><span>48 Cockburn St, EH1 1PB</span></div><div class="m-line"><b>Catégorie</b><span>Bar, restaurant</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Arcade%20Bar%20Haggis%20%26%20Whisky%20House%2C%2048%20Cockburn%20St%2C%20EH1%201PB%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>House of MinaLima Edinburgh</h3><p class="note">« Livres stylés »</p><div class="meta"><span>Librairie, galerie, boutique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>42-44 Cockburn St, EH1 1PB</span></div><div class="m-line"><b>Catégorie</b><span>Librairie, galerie, boutique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=House%20of%20MinaLima%20Edinburgh%2C%2042-44%20Cockburn%20St%2C%20EH1%201PB%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Pie In The Sky Ltd</h3><p class="note">« Magasin de souvenirs »</p><div class="meta"><span>Boutique de vêtements</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>47 Cockburn St, EH1 1BS</span></div><div class="m-line"><b>Catégorie</b><span>Boutique de vêtements</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pie%20In%20The%20Sky%20Ltd%2C%2047%20Cockburn%20St%2C%20EH1%201BS%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-canon">
+<h2>Canongate et St Mary&#x27;s Street <small>9 lieux</small></h2>
+<p class="lead">La partie basse du Royal Mile, plus calme, avec l&#x27;hôtel.</p>
+<div class="cards">
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>David Bann Restaurant</h3><p class="note">« Restaurant Vege avec des plats inspirés d’un peu partout »</p><div class="meta"><span class="stars">★ 4.7</span><span>1 991 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 1 991 avis</span></div><div class="m-line"><b>Adresse</b><span>56-58 St Mary&#x27;s St, EH1 1SX</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant végétarien</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=David%20Bann%20Restaurant%2C%2056-58%20St%20Mary%27s%20St%2C%20EH1%201SX%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Loudons New Waverley</h3><p class="note">« Restaurant sous l&#x27;hôtel avec des brunchs et petit-déjeuner »</p><div class="meta"><span class="stars">★ 4.4</span><span>868 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 868 avis</span></div><div class="m-line"><b>Adresse</b><span>2 Sibbald Walk, EH8 8FT</span></div><div class="m-line"><b>Catégorie</b><span>Brunch, café, boulangerie</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Loudons%20New%20Waverley%2C%202%20Sibbald%20Walk%2C%20EH8%208FT%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>The Fudge House of Edinburgh</h3><p class="note">« Magasin de fudge »</p><div class="meta"><span class="stars">★ 4.7</span><span>666 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 666 avis</span></div><div class="m-line"><b>Adresse</b><span>197 Canongate, EH8 8BN</span></div><div class="m-line"><b>Catégorie</b><span>Confiserie</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Fudge%20House%20of%20Edinburgh%2C%20197%20Canongate%2C%20EH8%208BN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Holyrood 9A</h3><p class="note">« Pub avec beaucoup de bière »</p><div class="meta"><span class="stars">★ 4.5</span><span>3 023 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 3 023 avis</span></div><div class="m-line"><b>Adresse</b><span>9a Holyrood Rd, EH8 8AE</span></div><div class="m-line"><b>Catégorie</b><span>Pub, restaurant</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Holyrood%209A%2C%209a%20Holyrood%20Rd%2C%20EH8%208AE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Chessels Court</h3><p class="note">« Court »</p><div class="meta"><span>Cour historique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>240 Canongate, EH8 8AB</span></div><div class="m-line"><b>Catégorie</b><span>Cour historique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chessels%20Court%2C%20240%20Canongate%2C%20EH8%208AB%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Bakehouse Cl</h3><p class="note">« Bakehouse close »</p><div class="meta"><span>Close (ruelle)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Bakehouse Close, Canongate, EH8 8DD</span></div><div class="m-line"><b>Catégorie</b><span>Close (ruelle)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bakehouse%20Cl%2C%20Bakehouse%20Close%2C%20Canongate%2C%20EH8%208DD%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Kilberry Bagpipes</h3><p class="note">« Fabricant de cornemuses »</p><div class="meta"><span>Fabricant d&#x27;instruments</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>27 St Mary&#x27;s St, EH1 1TA</span></div><div class="m-line"><b>Catégorie</b><span>Fabricant d&#x27;instruments</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kilberry%20Bagpipes%2C%2027%20St%20Mary%27s%20St%2C%20EH1%201TA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Scottish Textiles Showcase</h3><p class="note">« Magasin de textile / Laine / tricot écossais »</p><div class="meta"><span>Boutique de textiles</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>20 St Mary&#x27;s St, EH1 1SU</span></div><div class="m-line"><b>Catégorie</b><span>Boutique de textiles</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Scottish%20Textiles%20Showcase%2C%2020%20St%20Mary%27s%20St%2C%20EH1%201SU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Hôtel" style="--c:var(--hotel)">
+<summary><span class="tag"><i></i>Hôtel</span><h3>Aparthotel Adagio Edinburgh Royal Mile</h3><p class="note">« Notre hôtel »</p><div class="meta"><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>231 Canongate, EH8 8BJ</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Aparthotel%20Adagio%20Edinburgh%20Royal%20Mile%2C%20231%20Canongate%2C%20EH8%208BJ%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-holy">
+<h2>Holyrood <small>4 lieux</small></h2>
+<p class="lead">Tout en bas du Royal Mile : le Parlement, le palais et le départ pour Arthur&#x27;s Seat.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Scottish Parliament Building</h3><div class="meta"><span>Bâtiment officiel, attraction touristique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Horse Wynd, EH99 1SP</span></div><div class="m-line"><b>Catégorie</b><span>Bâtiment officiel, attraction touristique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Scottish%20Parliament%20Building%2C%20Horse%20Wynd%2C%20EH99%201SP%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Parliament Cafe</h3><p class="note">« Café du Parlement »</p><div class="meta"><span class="stars">★ 4.6</span><span>55 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 55 avis</span></div><div class="m-line"><b>Adresse</b><span>Scottish Parliament, Horse Wynd, EH99 1SP</span></div><div class="m-line"><b>Catégorie</b><span>Café</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Parliament%20Cafe%2C%20Scottish%20Parliament%2C%20Horse%20Wynd%2C%20EH99%201SP%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>Dunbar’s Close Garden</h3><p class="note">« Close »</p><div class="meta"><span>Jardin</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>137 Canongate, EH8 8BW</span></div><div class="m-line"><b>Catégorie</b><span>Jardin</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dunbar%E2%80%99s%20Close%20Garden%2C%20137%20Canongate%2C%20EH8%208BW%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Close / ruelle" style="--c:var(--close)">
+<summary><span class="tag"><i></i>Close / ruelle</span><h3>White Horse Cl</h3><p class="note">« White Horse Close »</p><div class="meta"><span>Close (ruelle)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>White Horse Close, Canongate, EH8</span></div><div class="m-line"><b>Catégorie</b><span>Close (ruelle)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=White%20Horse%20Cl%2C%20White%20Horse%20Close%2C%20Canongate%2C%20EH8%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-grass">
+<h2>Grassmarket et Candlemaker Row <small>6 lieux</small></h2>
+<p class="lead">La grande place sous le château, et la rue qui remonte vers Greyfriars.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Flodden Wall</h3><p class="note">« Vue sur le château à travers le rempart »</p><div class="meta"><span>Monument historique (rempart)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>1 Vennel, EH1 2HU</span></div><div class="m-line"><b>Catégorie</b><span>Monument historique (rempart)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Flodden%20Wall%2C%201%20Vennel%2C%20EH1%202HU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Armchair Books</h3><p class="note">« Librairie belle »</p><div class="meta"><span>Librairie d&#x27;occasion</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>72-74 West Port, EH1 2LE</span></div><div class="m-line"><b>Catégorie</b><span>Librairie d&#x27;occasion</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Armchair%20Books%2C%2072-74%20West%20Port%2C%20EH1%202LE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Armstrongs Vintage</h3><p class="note">« Kilt de seconde main »</p><div class="meta"><span>Friperie vintage</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>81-83 Grassmarket, EH1 2HJ</span></div><div class="m-line"><b>Catégorie</b><span>Friperie vintage</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Armstrongs%20Vintage%2C%2081-83%20Grassmarket%2C%20EH1%202HJ%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Islander Candlemaker Row Workshop</h3><p class="note">« Pour faire un sac en tartan »</p><div class="meta"><span>Boutique, atelier</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>42 Candlemaker Row, EH1 2QE</span></div><div class="m-line"><b>Catégorie</b><span>Boutique, atelier</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Islander%20Candlemaker%20Row%20Workshop%2C%2042%20Candlemaker%20Row%2C%20EH1%202QE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Black Moon Botanica</h3><p class="note">« Magasin de sorcières »</p><div class="meta"><span>Boutique ésotérique, librairie</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>50 Candlemaker Row, EH1 2QE</span></div><div class="m-line"><b>Catégorie</b><span>Boutique ésotérique, librairie</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Black%20Moon%20Botanica%2C%2050%20Candlemaker%20Row%2C%20EH1%202QE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Edinburgh Farmers&#x27; Market</h3><p class="note">« Marché le samedi, 09:00–14:00 »</p><div class="meta"><span>Marché de producteurs</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Castle Terrace, EH1 2EN</span></div><div class="m-line"><b>Catégorie</b><span>Marché de producteurs</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh%20Farmers%27%20Market%2C%20Castle%20Terrace%2C%20EH1%202EN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-cow">
+<h2>Cowgate <small>1 lieu</small></h2>
+<p class="lead">La rue encaissée sous les ponts, plutôt pour le soir.</p>
+<div class="cards">
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Three Sisters</h3><p class="note">« Bar sympa mais mal insonorisé »</p><div class="meta"><span class="stars">★ 4.2</span><span>6 235 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.2</span> · 6 235 avis</span></div><div class="m-line"><b>Adresse</b><span>139 Cowgate, EH1 1JS</span></div><div class="m-line"><b>Catégorie</b><span>Bar, boîte de nuit, musique live</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Three%20Sisters%2C%20139%20Cowgate%2C%20EH1%201JS%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-grey">
+<h2>Greyfriars, Chambers Street et Forrest Road <small>8 lieux</small></h2>
+<p class="lead">Entre le musée national et l&#x27;université : musique live et bonnes adresses pour manger.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>National Museum of Scotland</h3><p class="note">« Musée cool et terrasse jolie en haut »</p><div class="meta"><span>Musée national</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Chambers St, EH1 1JF</span></div><div class="m-line"><b>Catégorie</b><span>Musée national</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Museum%20of%20Scotland%2C%20Chambers%20St%2C%20EH1%201JF%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>MUMS Great Comfort Food</h3><p class="note">« Comfort food avec beaucoup de saucisse et meilleur wellington aux champignons. Ok pour les vege. »</p><div class="meta"><span class="stars">★ 4.5</span><span>5 071 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 5 071 avis</span></div><div class="m-line"><b>Adresse</b><span>4A Forrest Rd, EH1 2QN</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant britannique, brunch</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=MUMS%20Great%20Comfort%20Food%2C%204A%20Forrest%20Rd%2C%20EH1%202QN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>The Outsider Restaurant</h3><p class="note">« Produits locaux et maybe vue sur le château »</p><div class="meta"><span class="stars">★ 4.4</span><span>2 949 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 2 949 avis</span></div><div class="m-line"><b>Adresse</b><span>15-16 George IV Bridge, EH1 1EE</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant britannique / européen</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Outsider%20Restaurant%2C%2015-16%20George%20IV%20Bridge%2C%20EH1%201EE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Paradise Palms</h3><p class="note">« Plat Vege Cocktail et on peut danser le soir »</p><div class="meta"><span class="stars">★ 4.4</span><span>2 496 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 2 496 avis</span></div><div class="m-line"><b>Adresse</b><span>41 Lothian St, EH1 1HB</span></div><div class="m-line"><b>Catégorie</b><span>Bar à cocktails, resto végétarien</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Paradise%20Palms%2C%2041%20Lothian%20St%2C%20EH1%201HB%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Sandy Bell&#x27;s</h3><p class="note">« Folk Bar »</p><div class="meta"><span class="stars">★ 4.5</span><span>1 527 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 1 527 avis</span></div><div class="m-line"><b>Adresse</b><span>25 Forrest Rd, EH1 2QH</span></div><div class="m-line"><b>Catégorie</b><span>Bar, musique live</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sandy%20Bell%27s%2C%2025%20Forrest%20Rd%2C%20EH1%202QH%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Jazz Bar</h3><p class="note">« Musique Live »</p><div class="meta"><span class="stars">★ 4.6</span><span>2 320 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 2 320 avis</span></div><div class="m-line"><b>Adresse</b><span>1a Chambers St, EH1 1HR</span></div><div class="m-line"><b>Catégorie</b><span>Salle de concert, bar</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Jazz%20Bar%2C%201a%20Chambers%20St%2C%20EH1%201HR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Royal Oak</h3><p class="note">« Musique live tous les soirs »</p><div class="meta"><span class="stars">★ 4.5</span><span>1 363 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 1 363 avis</span></div><div class="m-line"><b>Adresse</b><span>1 Infirmary St, EH1 1LT</span></div><div class="m-line"><b>Catégorie</b><span>Bar, musique live</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Royal%20Oak%2C%201%20Infirmary%20St%2C%20EH1%201LT%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Baa Baa Sheep Shop</h3><div class="meta"><span>Boutique cadeaux</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>7 Forrest Rd, EH1 2QH</span></div><div class="m-line"><b>Catégorie</b><span>Boutique cadeaux</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Baa%20Baa%20Sheep%20Shop%2C%207%20Forrest%20Rd%2C%20EH1%202QH%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-mead">
+<h2>The Meadows et Lauriston <small>2 lieux</small></h2>
+<p class="lead">Le grand parc au sud de la vieille ville.</p>
+<div class="cards">
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Tupiniquim</h3><p class="note">« Crêpes à la brésilienne dans une cabane de Police »</p><div class="meta"><span class="stars">★ 4.8</span><span>591 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.8</span> · 591 avis</span></div><div class="m-line"><b>Adresse</b><span>Green Police Box, Lauriston Place, EH3 9AU</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant brésilien</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tupiniquim%2C%20Green%20Police%20Box%2C%20Lauriston%20Place%2C%20EH3%209AU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Uplands Roast</h3><p class="note">« Chocolat chaud »</p><div class="meta"><span class="stars">★ 4.7</span><span>910 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 910 avis</span></div><div class="m-line"><b>Adresse</b><span>The Meadows (Université), EH8 9LD</span></div><div class="m-line"><b>Catégorie</b><span>Coffee shop</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Uplands%20Roast%2C%20The%20Meadows%20%28Universit%C3%A9%29%2C%20EH8%209LD%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-south">
+<h2>Southside et Newington <small>3 lieux</small></h2>
+<p class="lead">Quartier étudiant au sud-est des Meadows.</p>
+<div class="cards">
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>The Happy Fish</h3><p class="note">« Fish and chips vegan »</p><div class="meta"><span class="stars">★ 4.9</span><span>1 069 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.9</span> · 1 069 avis</span></div><div class="m-line"><b>Adresse</b><span>The Dog House, 18-22 Clerk St, EH8 9HX</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant vegan</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Happy%20Fish%2C%20The%20Dog%20House%2C%2018-22%20Clerk%20St%2C%20EH8%209HX%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Lighthouse - Edinburgh&#x27;s Radical Bookshop</h3><p class="note">« Librairie de gauchiste »</p><div class="meta"><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>43-45 W Nicolson St, EH8 9DB</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lighthouse%20-%20Edinburgh%27s%20Radical%20Bookshop%2C%2043-45%20W%20Nicolson%20St%2C%20EH8%209DB%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Tills Bookshop</h3><p class="note">« Livres de seconde main et vieille librairie »</p><div class="meta"><span>Librairie (neuf et occasion)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>1 Hope Park Cres, EH8 9NA</span></div><div class="m-line"><b>Catégorie</b><span>Librairie (neuf et occasion)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tills%20Bookshop%2C%201%20Hope%20Park%20Cres%2C%20EH8%209NA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-toll">
+<h2>Tollcross et Bruntsfield <small>2 lieux</small></h2>
+<p class="lead">Au sud-ouest des Meadows, plus résidentiel.</p>
+<div class="cards">
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Black Rabbit</h3><p class="note">« Apparemment bon English breakfast vegan »</p><div class="meta"><span class="stars">★ 4.9</span><span>479 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.9</span> · 479 avis</span></div><div class="m-line"><b>Adresse</b><span>33 Brougham St, EH3 9JT</span></div><div class="m-line"><b>Catégorie</b><span>Coffee shop, pâtisserie vegan</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Black%20Rabbit%2C%2033%20Brougham%20St%2C%20EH3%209JT%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Seamus&#x27;s Pub</h3><p class="note">« Pub avec musique en fin de semaine »</p><div class="meta"><span class="stars">★ 4.6</span><span>261 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 261 avis</span></div><div class="m-line"><b>Adresse</b><span>15 Brougham Pl, EH3 9JX</span></div><div class="m-line"><b>Catégorie</b><span>Pub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Seamus%27s%20Pub%2C%2015%20Brougham%20Pl%2C%20EH3%209JX%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-new">
+<h2>New Town : Princes, George et Rose Street <small>9 lieux</small></h2>
+<p class="lead">Les grandes rues géorgiennes face au château.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>The Johnnie Walker Experience</h3><p class="note">« En haut rooftop sympa »</p><div class="meta"><span>Attraction, visite whisky</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>145 Princes St, EH2 4BL</span></div><div class="m-line"><b>Catégorie</b><span>Attraction, visite whisky</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Johnnie%20Walker%20Experience%2C%20145%20Princes%20St%2C%20EH2%204BL%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Noto</h3><p class="note">« Gastro écossais / japonais »</p><div class="meta"><span class="stars">★ 4.4</span><span>932 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 932 avis</span></div><div class="m-line"><b>Adresse</b><span>47a Thistle St, EH2 1DY</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Noto%2C%2047a%20Thistle%20St%2C%20EH2%201DY%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>tipo</h3><p class="note">« Restaurant italien »</p><div class="meta"><span class="stars">★ 4.3</span><span>434 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.3</span> · 434 avis</span></div><div class="m-line"><b>Adresse</b><span>110 Hanover St, EH2 1DR</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant italien</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=tipo%2C%20110%20Hanover%20St%2C%20EH2%201DR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Coro the Chocolate Cafe</h3><p class="note">« Restaurant avec trop de chocolat »</p><div class="meta"><span class="stars">★ 4.1</span><span>2 865 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.1</span> · 2 865 avis</span></div><div class="m-line"><b>Adresse</b><span>13 Frederick St, EH2 2EY</span></div><div class="m-line"><b>Catégorie</b><span>Café dessert</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Coro%20the%20Chocolate%20Cafe%2C%2013%20Frederick%20St%2C%20EH2%202EY%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Dirty Dick&#x27;s Pub</h3><p class="note">« Pub sympa avec du bordel partout mais cool »</p><div class="meta"><span class="stars">★ 4.5</span><span>3 587 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 3 587 avis</span></div><div class="m-line"><b>Adresse</b><span>159 Rose St, EH2 4LS</span></div><div class="m-line"><b>Catégorie</b><span>Pub, gastropub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dirty%20Dick%27s%20Pub%2C%20159%20Rose%20St%2C%20EH2%204LS%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Kitty O&#x27;Shea&#x27;s Edinburgh</h3><p class="note">« Pub irlandais »</p><div class="meta"><span class="stars">★ 4.5</span><span>914 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 914 avis</span></div><div class="m-line"><b>Adresse</b><span>43B Frederick St, EH2 1EP</span></div><div class="m-line"><b>Catégorie</b><span>Pub irlandais</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kitty%20O%27Shea%27s%20Edinburgh%2C%2043B%20Frederick%20St%2C%20EH2%201EP%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Queens Arms</h3><p class="note">« Pub joli mais peut-être trop de matchs »</p><div class="meta"><span class="stars">★ 4.5</span><span>2 696 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 2 696 avis</span></div><div class="m-line"><b>Adresse</b><span>49 Frederick St, EH2 1EP</span></div><div class="m-line"><b>Catégorie</b><span>Pub, bar sportif</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Queens%20Arms%2C%2049%20Frederick%20St%2C%20EH2%201EP%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Waterstones</h3><p class="note">« Librairie avec vue sur le château »</p><div class="meta"><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>128 Princes St, EH2 4AD</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Waterstones%2C%20128%20Princes%20St%2C%20EH2%204AD%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Scottish Design Exchange</h3><p class="note">« Magasin de souvenir »</p><div class="meta"><span>Boutique de créateurs</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>117-119 George St, EH2 4JN</span></div><div class="m-line"><b>Catégorie</b><span>Boutique de créateurs</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Scottish%20Design%20Exchange%2C%20117-119%20George%20St%2C%20EH2%204JN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-stand">
+<h2>St Andrew Square et Queen Street <small>5 lieux</small></h2>
+<p class="lead">Le bout est de la New Town, à deux pas de Waverley.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>National Galleries Scotland: Portrait</h3><p class="note">« Beau musée »</p><div class="meta"><span>Musée d&#x27;art</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>1 Queen St, EH2 1JD</span></div><div class="m-line"><b>Catégorie</b><span>Musée d&#x27;art</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Galleries%20Scotland%3A%20Portrait%2C%201%20Queen%20St%2C%20EH2%201JD%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Paddington Bear Statue</h3><div class="meta"><span>Sculpture</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>St Andrew Square Garden, EH2 2AD</span></div><div class="m-line"><b>Catégorie</b><span>Sculpture</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Paddington%20Bear%20Statue%2C%20St%20Andrew%20Square%20Garden%2C%20EH2%202AD%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Cafe Portrait</h3><p class="note">« Restaurant du musée mais c&#x27;est bon »</p><div class="meta"><span class="stars">★ 4.4</span><span>197 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 197 avis</span></div><div class="m-line"><b>Adresse</b><span>1 Queen St, EH2 1JD</span></div><div class="m-line"><b>Catégorie</b><span>Café</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Portrait%2C%201%20Queen%20St%2C%20EH2%201JD%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Cafe Royal</h3><p class="note">« Très beau Pub »</p><div class="meta"><span class="stars">★ 4.4</span><span>3 860 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 3 860 avis</span></div><div class="m-line"><b>Adresse</b><span>19 W Register St, EH2 2AA</span></div><div class="m-line"><b>Catégorie</b><span>Pub, bar à huîtres</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Royal%2C%2019%20W%20Register%20St%2C%20EH2%202AA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Guildford Arms</h3><p class="note">« Très beau Pub »</p><div class="meta"><span class="stars">★ 4.5</span><span>4 546 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 4 546 avis</span></div><div class="m-line"><b>Adresse</b><span>1 W Register St, EH2 2AA</span></div><div class="m-line"><b>Catégorie</b><span>Pub, restaurant</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Guildford%20Arms%2C%201%20W%20Register%20St%2C%20EH2%202AA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-calton">
+<h2>Calton Hill et Leith Street <small>5 lieux</small></h2>
+<p class="lead">Au pied de Calton Hill : les food courts et la grande librairie.</p>
+<div class="cards">
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Antojitos</h3><p class="note">« Mexicain vegan »</p><div class="meta"><span class="stars">★ 4.7</span><span>228 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 228 avis</span></div><div class="m-line"><b>Adresse</b><span>Edinburgh Street Food, Leith St, EH1 3AU</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant (stand de street food)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Antojitos%2C%20Edinburgh%20Street%20Food%2C%20Leith%20St%2C%20EH1%203AU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Bonnie &amp; Wild</h3><p class="note">« Food Court »</p><div class="meta"><span class="stars">★ 4.4</span><span>3 145 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 3 145 avis</span></div><div class="m-line"><b>Adresse</b><span>Level 4, St James Quarter, EH1 3AE</span></div><div class="m-line"><b>Catégorie</b><span>Food court</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bonnie%20%26%20Wild%2C%20Level%204%2C%20St%20James%20Quarter%2C%20EH1%203AE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Edinburgh Street Food</h3><p class="note">« Food court »</p><div class="meta"><span class="stars">★ 4.6</span><span>3 430 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 3 430 avis</span></div><div class="m-line"><b>Adresse</b><span>Leith St, EH1 3AU</span></div><div class="m-line"><b>Catégorie</b><span>Food court</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh%20Street%20Food%2C%20Leith%20St%2C%20EH1%203AU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>CC Blooms</h3><p class="note">« Club LGBTQIA+ cool »</p><div class="meta"><span class="stars">★ 3.8</span><span>1 468 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 3.8</span> · 1 468 avis</span></div><div class="m-line"><b>Adresse</b><span>23-24 Calton Sq (Greenside Pl), EH1 3AA</span></div><div class="m-line"><b>Catégorie</b><span>Bar à cocktails, boîte de nuit, brunch</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=CC%20Blooms%2C%2023-24%20Calton%20Sq%20%28Greenside%20Pl%29%2C%20EH1%203AA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Topping &amp; Company Booksellers of Edinburgh</h3><p class="note">« Librairie »</p><div class="meta"><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>2 Blenheim Pl, EH7 5JH</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Topping%20%26%20Company%20Booksellers%20of%20Edinburgh%2C%202%20Blenheim%20Pl%2C%20EH7%205JH%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-brough">
+<h2>Broughton et le haut de Leith Walk <small>4 lieux</small></h2>
+<p class="lead">Quartier vivant au nord-est de la New Town.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Leith Walk</h3><p class="note">« Rue pour aller à Leith avec des magasins indés sympa »</p><div class="meta"><span>Rue</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Leith Walk, EH6 / EH7</span></div><div class="m-line"><b>Catégorie</b><span>Rue</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Leith%20Walk%2C%20Leith%20Walk%2C%20EH6%20/%20EH7%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Söderberg Bakery</h3><p class="note">« Swedish Bakery avec cinnamon bun »</p><div class="meta"><span class="stars">★ 4.4</span><span>438 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 438 avis</span></div><div class="m-line"><b>Adresse</b><span>45 Broughton St, EH1 3JU</span></div><div class="m-line"><b>Catégorie</b><span>Boulangerie, glacier</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%B6derberg%20Bakery%2C%2045%20Broughton%20St%2C%20EH1%203JU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Easter Greens</h3><p class="note">« Supermarché vege/vegan »</p><div class="meta"><span>Épicerie bio / vegan</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>4 Easter Rd, EH7 5RG</span></div><div class="m-line"><b>Catégorie</b><span>Épicerie bio / vegan</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Easter%20Greens%2C%204%20Easter%20Rd%2C%20EH7%205RG%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Wheel of Fate</h3><p class="note">« Magasin de sorcières qui font des loisirs créatifs »</p><div class="meta"><span>Boutique, ateliers</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>24 Haddington Pl (Leith Walk), EH7 4AF</span></div><div class="m-line"><b>Catégorie</b><span>Boutique, ateliers</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Wheel%20of%20Fate%2C%2024%20Haddington%20Pl%20%28Leith%20Walk%29%2C%20EH7%204AF%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-west">
+<h2>West End et Haymarket <small>5 lieux</small></h2>
+<p class="lead">À l&#x27;ouest du château, autour de Lothian Road et de la gare de Haymarket.</p>
+<div class="cards">
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Jeannie&#x27;s Bakery</h3><p class="note">« Small batch bakery »</p><div class="meta"><span class="stars">★ 4.6</span><span>197 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 197 avis</span></div><div class="m-line"><b>Adresse</b><span>147 Morrison St, EH3 8AG</span></div><div class="m-line"><b>Catégorie</b><span>Boulangerie</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jeannie%27s%20Bakery%2C%20147%20Morrison%20St%2C%20EH3%208AG%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Sunshine Breakfast &amp; Lunch Cafe</h3><p class="note">« Reco Mimi brunch / dej »</p><div class="meta"><span class="stars">★ 4.9</span><span>443 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.9</span> · 443 avis</span></div><div class="m-line"><b>Adresse</b><span>68 Haymarket Terrace, EH12 5LQ</span></div><div class="m-line"><b>Catégorie</b><span>Café, petit-déjeuner</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sunshine%20Breakfast%20%26%20Lunch%20Cafe%2C%2068%20Haymarket%20Terrace%2C%20EH12%205LQ%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Chapter One Coffee Shop</h3><p class="note">« Coffee shop »</p><div class="meta"><span class="stars">★ 4.6</span><span>601 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 601 avis</span></div><div class="m-line"><b>Adresse</b><span>107 Dalry Rd, EH11 2DR</span></div><div class="m-line"><b>Catégorie</b><span>Coffee shop</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chapter%20One%20Coffee%20Shop%2C%20107%20Dalry%20Rd%2C%20EH11%202DR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Söderberg Bakery Shop</h3><p class="note">« Swedish Bakery avec cinnamon bun »</p><div class="meta"><span class="stars">★ 4.4</span><span>172 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 172 avis</span></div><div class="m-line"><b>Adresse</b><span>31a Queensferry St, EH2 4QS</span></div><div class="m-line"><b>Catégorie</b><span>Boulangerie, café</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%B6derberg%20Bakery%20Shop%2C%2031a%20Queensferry%20St%2C%20EH2%204QS%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>NQ64 Arcade Bar - Edinburgh</h3><p class="note">« Bar à arcade »</p><div class="meta"><span class="stars">★ 4.7</span><span>1 790 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 1 790 avis</span></div><div class="m-line"><b>Adresse</b><span>25 Lothian Rd, EH1 2DJ</span></div><div class="m-line"><b>Catégorie</b><span>Bar à cocktails, salle d&#x27;arcade</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=NQ64%20Arcade%20Bar%20-%20Edinburgh%2C%2025%20Lothian%20Rd%2C%20EH1%202DJ%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-stock">
+<h2>Stockbridge <small>12 lieux</small></h2>
+<p class="lead">Le village dans la ville : Raeburn Place, St Stephen Street et Circus Lane.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Circus Ln</h3><p class="note">« Rue cute »</p><div class="meta"><span>Rue</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Circus Lane, Stockbridge, EH3</span></div><div class="m-line"><b>Catégorie</b><span>Rue</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Circus%20Ln%2C%20Circus%20Lane%2C%20Stockbridge%2C%20EH3%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Harkness Pies</h3><p class="note">« Magasin de Pie »</p><div class="meta"><span class="stars">★ 4.8</span><span>230 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.8</span> · 230 avis</span></div><div class="m-line"><b>Adresse</b><span>30B Raeburn Pl, EH4 1HN</span></div><div class="m-line"><b>Catégorie</b><span>Boulangerie (pies)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Harkness%20Pies%2C%2030B%20Raeburn%20Pl%2C%20EH4%201HN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Lannan Bakery</h3><p class="note">« Boulangerie très bonne mais souvent plein de gens qui font la queue »</p><div class="meta"><span class="stars">★ 4.4</span><span>1 814 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 1 814 avis</span></div><div class="m-line"><b>Adresse</b><span>29-35 Hamilton Pl, EH3 5BA</span></div><div class="m-line"><b>Catégorie</b><span>Boulangerie</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lannan%20Bakery%2C%2029-35%20Hamilton%20Pl%2C%20EH3%205BA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>Söderberg Stockbridge</h3><p class="note">« Swedish Bakery avec cinnamon bun »</p><div class="meta"><span class="stars">★ 4.5</span><span>502 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 502 avis</span></div><div class="m-line"><b>Adresse</b><span>3 Deanhaugh St, EH4 1LU</span></div><div class="m-line"><b>Catégorie</b><span>Boulangerie, coffee shop</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%B6derberg%20Stockbridge%2C%203%20Deanhaugh%20St%2C%20EH4%201LU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Scran and Scallie</h3><p class="note">« Gastro - Pub très sympa (Bib gourmand michelin) »</p><div class="meta"><span class="stars">★ 4.5</span><span>2 825 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.5</span> · 2 825 avis</span></div><div class="m-line"><b>Adresse</b><span>1 Comely Bank Rd, EH4 1DR</span></div><div class="m-line"><b>Catégorie</b><span>Gastropub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Scran%20and%20Scallie%2C%201%20Comely%20Bank%20Rd%2C%20EH4%201DR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>St. Vincent Bar AKA &quot;The Vinnie&quot;</h3><div class="meta"><span class="stars">★ 4.6</span><span>770 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 770 avis</span></div><div class="m-line"><b>Adresse</b><span>11 St Vincent St, EH3 6SW</span></div><div class="m-line"><b>Catégorie</b><span>Pub, bar à cocktails</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Vincent%20Bar%20AKA%20%22The%20Vinnie%22%2C%2011%20St%20Vincent%20St%2C%20EH3%206SW%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Bailie Bar</h3><p class="note">« Vendredi Live Music 10:00 PM »</p><div class="meta"><span class="stars">★ 4.6</span><span>1 256 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.6</span> · 1 256 avis</span></div><div class="m-line"><b>Adresse</b><span>2-4 St Stephen St, EH3 5AL</span></div><div class="m-line"><b>Catégorie</b><span>Pub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Bailie%20Bar%2C%202-4%20St%20Stephen%20St%2C%20EH3%205AL%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>The Stockbridge Tap</h3><p class="note">« Pub sympa »</p><div class="meta"><span class="stars">★ 4.4</span><span>1 033 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 1 033 avis</span></div><div class="m-line"><b>Adresse</b><span>2-6 Raeburn Pl, EH4 1HN</span></div><div class="m-line"><b>Catégorie</b><span>Pub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Stockbridge%20Tap%2C%202-6%20Raeburn%20Pl%2C%20EH4%201HN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Golden Hare Books</h3><p class="note">« Librairie indépendante avec un poêle à bois »</p><div class="meta"><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>68 St Stephen St, EH3 5AQ</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Golden%20Hare%20Books%2C%2068%20St%20Stephen%20St%2C%20EH3%205AQ%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Rare Birds Book Shop</h3><p class="note">« Librairie sympa »</p><div class="meta"><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>13 Raeburn Pl, EH4 1HU</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rare%20Birds%20Book%20Shop%2C%2013%20Raeburn%20Pl%2C%20EH4%201HU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>An Independent Zebra</h3><p class="note">« Magasin pour souvenirs »</p><div class="meta"><span>Boutique cadeaux, déco</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>88-92 Raeburn Pl, EH4 1HH</span></div><div class="m-line"><b>Catégorie</b><span>Boutique cadeaux, déco</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=An%20Independent%20Zebra%2C%2088-92%20Raeburn%20Pl%2C%20EH4%201HH%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Shopping" style="--c:var(--shop)">
+<summary><span class="tag"><i></i>Shopping</span><h3>Herbie of Edinburgh</h3><p class="note">« Deli avec plein de choses bonnes (dont de la charcuterie mais bon...) »</p><div class="meta"><span>Épicerie fine, traiteur</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>66 Raeburn Pl, EH4 1HJ</span></div><div class="m-line"><b>Catégorie</b><span>Épicerie fine, traiteur</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Herbie%20of%20Edinburgh%2C%2066%20Raeburn%20Pl%2C%20EH4%201HJ%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-dean">
+<h2>Dean Village et Water of Leith <small>1 lieu</small></h2>
+<p class="lead">Le long de la rivière, entre Stockbridge et Dean Village.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>St Bernard&#x27;s Well</h3><p class="note">« St Bernard&#x27;s Well : Spot joli vers Dean Village »</p><div class="meta"><span>Monument historique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>2 Clarendon Cres (Water of Leith), EH4 1PT</span></div><div class="m-line"><b>Catégorie</b><span>Monument historique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=St%20Bernard%27s%20Well%2C%202%20Clarendon%20Cres%20%28Water%20of%20Leith%29%2C%20EH4%201PT%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-canonm">
+<h2>Canonmills et Inverleith <small>3 lieux</small></h2>
+<p class="lead">Au nord de Stockbridge, vers le jardin botanique.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Royal Botanic Garden Edinburgh</h3><div class="meta"><span>Jardin botanique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Inverleith Row / Arboretum Pl, EH3 5NZ</span></div><div class="m-line"><b>Catégorie</b><span>Jardin botanique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Royal%20Botanic%20Garden%20Edinburgh%2C%20Inverleith%20Row%20/%20Arboretum%20Pl%2C%20EH3%205NZ%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Pablo Eggs-Go-Bao</h3><p class="note">« Bao fast-food »</p><div class="meta"><span class="stars">★ 4.8</span><span>220 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.8</span> · 220 avis</span></div><div class="m-line"><b>Adresse</b><span>Inverleith Row, EH3 5PX</span></div><div class="m-line"><b>Catégorie</b><span>Vente à emporter</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pablo%20Eggs-Go-Bao%2C%20Inverleith%20Row%2C%20EH3%205PX%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>The Gently Mad Book Shop &amp; Bookbinder</h3><p class="note">« Librairie Grave belle »</p><div class="meta"><span>Librairie, reliure</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>2 Summer Pl, EH3 5NR</span></div><div class="m-line"><b>Catégorie</b><span>Librairie, reliure</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Gently%20Mad%20Book%20Shop%20%26%20Bookbinder%2C%202%20Summer%20Pl%2C%20EH3%205NR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-leith">
+<h2>Leith et The Shore <small>7 lieux</small></h2>
+<p class="lead">Le port, à 20 min de tram du centre.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Shore</h3><p class="note">« Leith »</p><div class="meta"><span>Quartier</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>The Shore, Leith, EH6</span></div><div class="m-line"><b>Catégorie</b><span>Quartier</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shore%2C%20The%20Shore%2C%20Leith%2C%20EH6%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>Dogstar</h3><p class="note">« Restaurant sympa »</p><div class="meta"><span class="stars">★ 4.7</span><span>124 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 124 avis</span></div><div class="m-line"><b>Adresse</b><span>17 Portland Pl, Leith, EH6 6LA</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant britannique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dogstar%2C%2017%20Portland%20Pl%2C%20Leith%2C%20EH6%206LA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Restaurant" style="--c:var(--resto)">
+<summary><span class="tag"><i></i>Restaurant</span><h3>The Little Chartroom</h3><p class="note">« Restaurant fancy en mode gastro »</p><div class="meta"><span class="stars">★ 4.8</span><span>528 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.8</span> · 528 avis</span></div><div class="m-line"><b>Adresse</b><span>14 Bonnington Rd, EH6 5JD</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant français / européen</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Little%20Chartroom%2C%2014%20Bonnington%20Rd%2C%20EH6%205JD%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Nauticus</h3><p class="note">« Pub dans l&#x27;esprit de Leith avec des cocktails sympa »</p><div class="meta"><span class="stars">★ 4.8</span><span>609 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.8</span> · 609 avis</span></div><div class="m-line"><b>Adresse</b><span>142 Duke St, Leith, EH6 8HR</span></div><div class="m-line"><b>Catégorie</b><span>Pub, bar à cocktails</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nauticus%2C%20142%20Duke%20St%2C%20Leith%2C%20EH6%208HR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Port of Leith Distillery</h3><p class="note">« Distillerie Sympa »</p><div class="meta"><span class="stars">★ 4.7</span><span>829 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.7</span> · 829 avis</span></div><div class="m-line"><b>Adresse</b><span>11 Western Harbour Midway, Leith, EH6 6PU</span></div><div class="m-line"><b>Catégorie</b><span>Distillerie</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Port%20of%20Leith%20Distillery%2C%2011%20Western%20Harbour%20Midway%2C%20Leith%2C%20EH6%206PU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Roseleaf Bar Cafe</h3><p class="note">« Pub cool et brunch »</p><div class="meta"><span class="stars">★ 4.8</span><span>2 506 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.8</span> · 2 506 avis</span></div><div class="m-line"><b>Adresse</b><span>23/24 Sandport Pl, Leith, EH6 6EW</span></div><div class="m-line"><b>Catégorie</b><span>Restaurant, brunch, pub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Roseleaf%20Bar%20Cafe%2C%2023/24%20Sandport%20Pl%2C%20Leith%2C%20EH6%206EW%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Librairie" style="--c:var(--libr)">
+<summary><span class="tag"><i></i>Librairie</span><h3>Argonaut Books</h3><p class="note">« Librairie sympa »</p><div class="meta"><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>15-17 Leith Walk, EH6 8LN</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Argonaut%20Books%2C%2015-17%20Leith%20Walk%2C%20EH6%208LN%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-newh">
+<h2>Newhaven <small>1 lieu</small></h2>
+<p class="lead">Le petit port de pêche à l&#x27;ouest de Leith, au bout du tram.</p>
+<div class="cards">
+<details class="card" data-c="Café / boulangerie" style="--c:var(--cafe)">
+<summary><span class="tag"><i></i>Café / boulangerie</span><h3>La Cime</h3><p class="note">« Café avec des produits français »</p><div class="meta"><span class="stars">★ 4.9</span><span>148 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.9</span> · 148 avis</span></div><div class="m-line"><b>Adresse</b><span>210b Newhaven Rd, Newhaven, EH6 4QE</span></div><div class="m-line"><b>Catégorie</b><span>Café, épicerie fine, pâtisserie</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Cime%2C%20210b%20Newhaven%20Rd%2C%20Newhaven%2C%20EH6%204QE%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-dudd">
+<h2>Duddingston <small>2 lieux</small></h2>
+<p class="lead">Le vieux village derrière Arthur&#x27;s Seat, au bord du loch.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Duddingston</h3><p class="note">« Quartier un peu vieux avec le mini loch »</p><div class="meta"><span>Quartier</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Duddingston Village, EH15</span></div><div class="m-line"><b>Catégorie</b><span>Quartier</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Duddingston%2C%20Duddingston%20Village%2C%20EH15%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Sheep Heid Inn Edinburgh</h3><p class="note">« Pub Cute mais loin à côté du petit Loch »</p><div class="meta"><span class="stars">★ 4.4</span><span>3 725 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.4</span> · 3 725 avis</span></div><div class="m-line"><b>Adresse</b><span>43-45 The Causeway, Duddingston, EH15 3QA</span></div><div class="m-line"><b>Catégorie</b><span>Gastropub</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sheep%20Heid%20Inn%20Edinburgh%2C%2043-45%20The%20Causeway%2C%20Duddingston%2C%20EH15%203QA%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-porto">
+<h2>Portobello <small>1 lieu</small></h2>
+<p class="lead">La plage d&#x27;Édimbourg, à l&#x27;est.</p>
+<div class="cards">
+<details class="card" data-c="Pub / bar" style="--c:var(--pub)">
+<summary><span class="tag"><i></i>Pub / bar</span><h3>Dougal’s Pub</h3><p class="note">« Pub avec musique en fin de semaine »</p><div class="meta"><span class="stars">★ 4.3</span><span>214 avis Google</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Note</b><span><span class="stars">★ 4.3</span> · 214 avis</span></div><div class="m-line"><b>Adresse</b><span>163 Portobello High St, Portobello, EH15 1EU</span></div><div class="m-line"><b>Catégorie</b><span>Pub, bar</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dougal%E2%80%99s%20Pub%2C%20163%20Portobello%20High%20St%2C%20Portobello%2C%20EH15%201EU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+<section class="zone" id="z-loin">
+<h2>Plus loin <small>5 lieux</small></h2>
+<p class="lead">Bus, train ou une bonne marche.</p>
+<div class="cards">
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Craigmillar Castle</h3><p class="note">« Château loin »</p><div class="meta"><span>Château (ruines)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Craigmillar Castle Rd, EH16 4SY</span></div><div class="m-line"><b>Catégorie</b><span>Château (ruines)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Craigmillar%20Castle%2C%20Craigmillar%20Castle%20Rd%2C%20EH16%204SY%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Blackford Hill Radio Mast / Transmitter</h3><p class="note">« Vue sur Arthur&#x27;s Seat »</p><div class="meta"><span>Point de vue (antenne)</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Observatory Rd, Blackford Hill, EH9 3HR</span></div><div class="m-line"><b>Catégorie</b><span>Point de vue (antenne)</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Blackford%20Hill%20Radio%20Mast%20/%20Transmitter%2C%20Observatory%20Rd%2C%20Blackford%20Hill%2C%20EH9%203HR%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Colinton Station &amp; Tunnel</h3><p class="note">« Tunnel avec des tags mais grave loin »</p><div class="meta"><span>Monument historique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Colinton, EH13 0JU</span></div><div class="m-line"><b>Catégorie</b><span>Monument historique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Colinton%20Station%20%26%20Tunnel%2C%20Colinton%2C%20EH13%200JU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>Rosslyn Chapel</h3><p class="note">« Ruine jolie mais loin »</p><div class="meta"><span>Chapelle historique</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>Chapel Loan, Roslin EH25 9PU</span></div><div class="m-line"><b>Catégorie</b><span>Chapelle historique</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rosslyn%20Chapel%2C%20Chapel%20Loan%2C%20Roslin%20EH25%209PU%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+<details class="card" data-c="À voir" style="--c:var(--voir)">
+<summary><span class="tag"><i></i>À voir</span><h3>North Berwick</h3><p class="note">« Ville au bord de la mer »</p><div class="meta"><span>Ville</span><span class="plus"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg></span></div></summary>
+<div class="more"><div class="m-line"><b>Adresse</b><span>North Berwick, East Lothian (30 min en train)</span></div><div class="m-line"><b>Catégorie</b><span>Ville</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=North%20Berwick%2C%20North%20Berwick%2C%20East%20Lothian%20%2830%20min%20en%20train%29%2C%20Edinburgh">Ouvrir dans Google Maps <svg width="14" height="14" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+</details>
+</div>
+<a class="top" href="#haut"><svg width="12" height="12" aria-hidden="true"><use href="#i-up"/></svg> Retour en haut</a>
+</section>
+</main>
+<footer>Notes et avis Google relevés le 27 novembre 2026.<br>Touche une fiche pour voir l'adresse et l'ouvrir dans Maps.</footer>
+
+<script>
+document.documentElement.classList.add("js");
+(function(){
+  var cards = [].slice.call(document.querySelectorAll(".card"));
+  var zones = [].slice.call(document.querySelectorAll(".zone"));
+  var picks = [].slice.call(document.querySelectorAll(".pick"));
+  var cur = document.getElementById("cur"), tcur = document.getElementById("tcur");
+  function closeAll(except){ picks.forEach(function(p){ if (p !== except) p.open = false; }); }
+  picks.forEach(function(p){ p.addEventListener("toggle", function(){ if (p.open) closeAll(p); }); });
+  document.addEventListener("click", function(ev){
+    if (ev.target.closest(".panel a") || !ev.target.closest(".pick")) closeAll();
+  });
+  // Filtre par type
+  var btns = [].slice.call(document.querySelectorAll(".types button"));
+  btns.forEach(function(b){
+    var t = b.dataset.t;
+    if (t) b.disabled = !cards.some(function(c){ return c.dataset.c === t; });
+    b.onclick = function(){
+      cards.forEach(function(c){ c.hidden = !!t && c.dataset.c !== t; });
+      zones.forEach(function(z){
+        var n = z.querySelectorAll(".card:not([hidden])").length;
+        z.hidden = !n;
+        z.querySelector("h2 small").textContent = n + " lieu" + (n > 1 ? "x" : "");
+        document.querySelectorAll('.index a[href="#' + z.id + '"]').forEach(function(a){ a.hidden = !n; });
+      });
+      btns.forEach(function(x){ x.classList.toggle("on", x === b); });
+      tcur.textContent = b.textContent;
+      closeAll();
+    };
+  });
+  // Le bouton des quartiers n'apparaît qu'une fois la grille du haut passée
+  var html = document.documentElement, grille = document.getElementById("grille");
+  function passe(){ html.classList.toggle("passe", grille.getBoundingClientRect().bottom < 64); }
+  addEventListener("scroll", passe, {passive: true});
+  addEventListener("resize", passe);
+  passe();
+  if (!("IntersectionObserver" in window)) return;
+  // Nom du quartier affiché dans la barre
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) cur.textContent = en.target.querySelector("h2").firstChild.textContent.trim();
+    });
+  }, {rootMargin: "-80px 0px -70% 0px"});
+  zones.forEach(function(z){ io.observe(z); });
+})();
+</script>
+</body>
+</html>
